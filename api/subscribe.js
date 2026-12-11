@@ -1,9 +1,9 @@
-// Fonction serverless Vercel : POST /api/subscribe
+// Route POST /api/subscribe (Express & Vercel serverless)
 // 1) anti-robots (pot de miel, délai minimum, limite par IP)
 // 2) vérifie que l’email est réel (syntaxe, domaines jetables, serveur mail MX)
-// 3) relaie le lead vers n8n, qui envoie le guide PAR EMAIL et l’ajoute à la Google Sheet
-// Le guide n’est plus téléchargeable depuis le site : seule une vraie boîte mail le reçoit.
-import { normalizeLead, checkEmailDeliverable, rateLimited, forwardToN8n, notifyByEmail } from "../lib/lead.js";
+// 3) envoie directement le guide PDF (/private/Le-porteur-avant-le-projet.pdf) par email via Gmail SMTP (ou Resend)
+// 4) notifie Dany par email à chaque nouveau lead
+import { normalizeLead, checkEmailDeliverable, rateLimited, sendGuideEmail, notifyByEmail } from "../lib/lead.js";
 
 export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -26,11 +26,19 @@ export default async function handler(req, res) {
   if (bad) return res.status(422).json({ ok: false, error: bad });
 
   try {
-    await forwardToN8n(lead); // n8n envoie l’email au lecteur : s’il échoue, on le dit pour qu’il réessaie
+    const result = await sendGuideEmail(lead);
+    if (result && result.skipped) {
+      console.error("mail: GMAIL_USER / GMAIL_APP_PASSWORD non configurés");
+      return res.status(503).json({
+        ok: false,
+        error: "L’envoi du guide par email n’est pas encore activé (identifiants Gmail manquants sur le serveur)."
+      });
+    }
   } catch (e) {
-    console.error("n8n", e.message);
+    console.error("mail-guide", e.message);
     return res.status(502).json({ ok: false, error: "L’envoi a échoué. Réessaie dans un instant." });
   }
-  notifyByEmail(lead).catch((e) => console.error("email", e.message));
+
+  notifyByEmail(lead).catch((e) => console.error("mail-notify", e.message));
   return res.status(200).json({ ok: true, delivery: "email" });
 }

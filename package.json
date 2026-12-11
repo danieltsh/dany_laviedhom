@@ -4,10 +4,19 @@
   "private": true,
   "description": "Landing page Laviedhom : capture d'email pour le guide « Le porteur avant le projet »",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "dev": "node local/server.js",
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check api/subscribe.js && node --check lib/lead.js",
+    "lint": "node --check server.js && node --check api/subscribe.js && node --check lib/lead.js",
     "deploy:preview": "vercel",
     "deploy:prod": "vercel --prod"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.6"
   }
 }

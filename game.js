@@ -238,7 +238,7 @@
   });
 
   $("g-share").addEventListener("click", function () {
-    var url = location.origin + "/guide?utm_source=game_share#jeu";
+    var url = location.origin + "/?utm_source=game_share#jeu";
     var text = "Mon score au jeu « Garde ton énergie » de Laviedhom : " + lastResult + ". Tu fais mieux ?";
     var msg = $("r-share-msg");
     if (navigator.share) { navigator.share({ title: "Garde ton énergie", text: text, url: url }).catch(function () {}); return; }

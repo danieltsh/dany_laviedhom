@@ -4,7 +4,8 @@
   "trailingSlash": false,
   "functions": {
     "api/subscribe.js": {
-      "maxDuration": 10
+      "maxDuration": 10,
+      "includeFiles": "private/**"
     }
   },
   "headers": [
@@ -39,6 +40,21 @@
     {
       "source": "/liens",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/guide",
+      "destination": "/#guide-gratuit",
+      "permanent": false
+    },
+    {
+      "source": "/guide.html",
+      "destination": "/#guide-gratuit",
+      "permanent": false
+    },
+    {
+      "source": "/private/(.*)",
+      "destination": "/#guide-gratuit",
       "permanent": false
     }
   ]

@@ -35,7 +35,7 @@
   document.querySelectorAll('input[type="email"]').forEach(function (input) {
     var tip = document.createElement("button");
     tip.type = "button"; tip.className = "mail-tip"; tip.hidden = true;
-    var host = input.closest(".field, .wl-row, .launch-row") || input;
+    var host = input.closest(".field, .wl-row, .launch-row, .lead-row") || input;
     host.insertAdjacentElement("afterend", tip);
     var mark = function () { if (!starts.has(input)) starts.set(input, Date.now()); };
     input.addEventListener("focus", mark); input.addEventListener("input", mark);

@@ -3,6 +3,11 @@
   var cfg = window.LAVIEDHOM_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
   if ($("year")) $("year").textContent = new Date().getFullYear();
+  var pageUrl = window.location.origin + window.location.pathname;
+  var canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.setAttribute("href", pageUrl);
+  var ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute("content", pageUrl);
 
   /* --- Révélation au scroll --- */
   var items = document.querySelectorAll(".reveal");
@@ -90,21 +95,6 @@
     };
   }
 
-  /* --- Liste d’attente ebook (bloc compte à rebours) --- */
-  var lf = $("launch-form");
-  if (lf) lf.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var lm = $("launch-msg"), le = $("launch-email"), lb = $("launch-btn");
-    var em = le.value.trim().toLowerCase();
-    lm.textContent = "";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { le.focus(); lm.textContent = "Vérifie ton adresse email."; return; }
-    if (!$("launch-consent").checked) { lm.textContent = "Coche la case pour rejoindre la liste."; return; }
-    var p = basePayload(em, "", "landing-countdown", "ebook-trop-gentil-waitlist");
-    p.website = $("launch-website").value; p.elapsedMs = elapsed(le);
-    lb.disabled = true; lb.textContent = "Inscription…";
-    send(p).then(function () { lf.hidden = true; $("launch-ok").hidden = false; })
-      .catch(function (e) { lb.disabled = false; lb.textContent = "Je le veux en premier"; lm.textContent = errText(e, "Oups, réessaie dans un instant."); });
-  });
 
   /* --- Formulaire principal --- */
   var form = $("lead-form");
@@ -218,13 +208,4 @@
     clearInterval(etaTimer); $("success").hidden = true; form.hidden = false; emailEl.focus(); emailEl.select();
   });
 
-  /* --- Vente croisée : liste d’attente de l’ebook en un clic --- */
-  var up = $("upsell-btn"), upMsg = $("upsell-msg");
-  if (up) up.addEventListener("click", function () {
-    if (!saved.email) return;
-    up.disabled = true; up.textContent = "Ajout…";
-    send(basePayload(saved.email, saved.firstName, "landing-upsell", "ebook-trop-gentil-waitlist"))
-      .then(function () { up.hidden = true; upMsg.textContent = "C’est noté : un email de confirmation arrive (pense à vérifier tes spams)."; })
-      .catch(function () { up.disabled = false; up.textContent = "Oui, ajoute‑moi à la liste"; upMsg.textContent = "Réessaie dans un instant."; });
-  });
 })();
