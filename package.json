@@ -1,0 +1,13 @@
+{
+  "name": "laviedhom-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page Laviedhom : capture d'email pour le guide « Le porteur avant le projet »",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node local/server.js",
+    "deploy:preview": "vercel",
+    "deploy:prod": "vercel --prod"
+  }
+}

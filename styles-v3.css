@@ -1,0 +1,62 @@
+/* ===================== V3 : jeu, compte à rebours, CTA collant ===================== */
+.book.book-sm{width:150px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- CTA collant : pilule compacte centrée ---------- */
+.sticky-cta{left:50%;right:auto;width:auto;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:999px;
+  transform:translate(-50%,170%)}
+.sticky-cta.show{transform:translate(-50%,0)}
+.sticky-btn{position:relative;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;color:#fff;font-weight:800;font-size:.92rem;
+  background:var(--acier);border-radius:999px;padding:8px 16px 8px 8px;overflow:hidden;isolation:isolate;
+  box-shadow:0 12px 28px rgba(90,139,168,.5),0 2px 0 rgba(255,255,255,.25) inset;animation:breathe 2.6s ease-in-out infinite}
+.sticky-btn::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid var(--acier);opacity:0;z-index:-2;animation:ring 2.6s ease-out infinite}
+.sticky-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);z-index:-1;animation:shine 3.2s ease-in-out infinite}
+.sticky-btn svg{transition:transform .3s}
+.sticky-btn:hover svg{transform:translateX(3px)}
+.sticky-btn:active{transform:scale(.96)}
+.sb-badge{background:#fff;color:var(--acier-d);border-radius:999px;padding:5px 10px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes ring{0%{opacity:.7;transform:scale(.96)}80%,100%{opacity:0;transform:scale(1.18)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media (max-width:900px){.sticky-cta{display:block}}
+
+/* ---------- Compte à rebours ebook ---------- */
+.launch{padding-top:24px}
+.launch-card{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center;max-width:980px;margin:0 auto;background:var(--nuit);color:#E3EBF0;border-radius:var(--r-xl);padding:44px;position:relative;overflow:hidden}
+.launch-card::after{content:"";position:absolute;right:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;border:26px solid rgba(90,139,168,.22)}
+.launch-card h2{color:#fff;margin:10px 0 8px}
+.launch-card strong{color:#fff}
+.launch-visual{display:flex;justify-content:center}
+.launch-main{position:relative;z-index:1}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:1px;animation:live 1.4s infinite}
+@keyframes live{50%{opacity:.25}}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0;max-width:420px}
+.countdown div{background:rgba(255,255,255,.07);border:1px solid rgba(167,193,209,.25);border-radius:18px;padding:12px 4px;text-align:center}
+.countdown b{display:block;font-size:2rem;font-weight:900;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.countdown b.flip{animation:flip .4s ease}
+.countdown span{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clair)}
+@keyframes flip{from{transform:translateY(-6px);opacity:.3}to{transform:none;opacity:1}}
+.cd-done{font-weight:800;color:#fff}
+.launch-form{display:grid;gap:10px;max-width:460px}
+.launch-row{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px}
+.launch-row input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;padding:10px 14px;color:var(--texte)}
+.launch-row input:focus{outline:none}
+.launch-row:focus-within{box-shadow:0 0 0 4px rgba(90,139,168,.45)}
+.launch-row .btn{padding:12px 18px;font-size:.88rem;white-space:nowrap}
+.consent-sm{background:transparent;padding:0 6px;color:var(--clair);font-size:.74rem}
+.launch .form-msg{text-align:left;color:#F2B8A8}
+.launch-ok{font-weight:800;color:#fff;font-size:1.05rem;margin:0}
+
+@media (max-width:900px){
+  .launch-card{grid-template-columns:1fr;padding:32px 22px;gap:24px;text-align:center}
+  .countdown,.launch-form{margin-left:auto;margin-right:auto}
+  .launch .form-msg{text-align:center}
+}
+@media (max-width:560px){
+  .countdown b{font-size:1.6rem}
+  .launch-row{flex-direction:column;border-radius:22px}
+  .launch-row .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .sticky-btn,.sticky-btn::before,.sticky-btn::after,.live-dot,.countdown b.flip{animation:none}
+}

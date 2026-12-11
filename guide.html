@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le porteur avant le projet · Guide gratuit · Laviedhom</title>
+<meta name="description" content="Le guide gratuit de Dany Laviedhom : pourquoi tes projets n'iront jamais plus loin que toi, et comment reconstruire tes fondations. 11 pages, 3 exercices.">
+<meta property="og:title" content="Le porteur avant le projet · Guide offert par Laviedhom">
+<meta property="og:description" content="Tes projets n'iront jamais plus loin que toi. Reçois le guide gratuit.">
+<meta property="og:image" content="/assets/guide-cover.jpg">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="/assets/logo-laviedhom.png">
+<link rel="preload" href="/assets/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles-v2.css">
+<link rel="stylesheet" href="/styles-v3.css">
+<link rel="stylesheet" href="/game.css">
+<script src="/config.js"></script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="nav">
+  <a href="/" class="nav-logo" aria-label="Laviedhom, accueil"><img src="/assets/logo-laviedhom.png" alt="Laviedhom" width="64" height="64"></a>
+  <a href="#inscription" class="btn btn-sm">Recevoir le guide</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO : promesse + objet tangible (le livre) -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text reveal">
+        <span class="pill">Guide gratuit · 11 pages · 3 exercices</span>
+        <h1>Tes projets n’iront jamais plus loin <span class="accent">que toi.</span></h1>
+        <p class="hero-intro">Tu es ambitieux. Tu donnes beaucoup aux autres. Et c’est toujours toi qui passes en dernier. Ce guide t’apprend à <strong>penser à toi en premier</strong> pour reconstruire le porteur, avant le projet. 20 minutes de lecture.</p>
+        <div class="hero-cta">
+          <a href="#inscription" class="btn btn-accent btn-lg">Je reçois le guide gratuit
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <ul class="trust">
+          <li>100 % gratuit</li><li>Reçu par email en 1 min</li><li>Désinscription en 1 clic</li>
+        </ul>
+      </div>
+
+      <div class="hero-book reveal">
+        <div class="book" aria-label="Aperçu du guide Le porteur avant le projet" role="img">
+          <div class="book-pages"><img src="/assets/guide-inside.jpg" alt="" width="560" height="792"></div>
+          <div class="book-cover"><img src="/assets/guide-cover.jpg" alt="" width="560" height="792"></div>
+        </div>
+        <span class="book-badge">PDF · à remplir au stylo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINI-JEU « Garde ton énergie » -->
+  <section class="game-sec" id="jeu">
+    <div class="wrap narrow">
+      <div class="gm reveal" id="game">
+        <header class="gm-head">
+          <div>
+            <span class="gm-kicker">Mini‑jeu · 60 secondes</span>
+            <h2 class="gm-title">Garde ton énergie</h2>
+          </div>
+          <div class="gm-best" id="best" aria-live="polite"></div>
+        </header>
+
+        <div class="gm-hud">
+          <div class="gm-meter">
+            <div class="gm-meter-top"><span>Énergie</span><strong><b id="bat-val">60</b><small>%</small></strong></div>
+            <div class="gm-bar"><i id="bat-fill"></i></div>
+          </div>
+          <div class="gm-combo" id="streak"><span>Combo</span><b id="combo-val">x0</b></div>
+        </div>
+        <div class="gm-steps" id="steps" aria-hidden="true"></div>
+
+        <!-- départ -->
+        <div class="gm-screen gm-start" id="g-start">
+          <p class="gm-lead">8 situations du quotidien. Tu donnes beaucoup aux autres : ici, tu apprends à penser à toi en premier. Chaque choix recharge ou vide ta batterie.</p>
+          <ul class="gm-rules">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Combo</b>3 bons choix d’affilée : +5 %</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span><b>10 secondes</b>Ne pas trancher coûte 10 %</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 11v2"/></svg><span><b>0 %</b>Panne sèche, fin de partie</span></li>
+          </ul>
+          <button type="button" class="gm-play" id="g-play">Commencer la partie</button>
+        </div>
+
+        <!-- partie -->
+        <div class="gm-screen" id="g-play-screen" hidden>
+          <div class="gm-card" id="g-card" tabindex="-1">
+            <div class="gm-timer" aria-hidden="true"><i id="t-bar"></i></div>
+            <div class="gm-card-top">
+              <span class="gm-zone" id="g-zone"></span>
+              <span class="gm-count"><b id="g-count">1</b>/<span id="g-total">8</span></span>
+            </div>
+            <p class="gm-text" id="g-text"></p>
+            <span class="gm-stamp left" id="stamp-a" aria-hidden="true"></span>
+            <span class="gm-stamp right" id="stamp-b" aria-hidden="true"></span>
+          </div>
+          <div class="gm-choices">
+            <button type="button" class="gm-choice" id="g-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button>
+            <button type="button" class="gm-choice" id="g-b"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="gm-hint">Glisse la carte ou touche une réponse</p>
+          <div class="gm-toast" id="g-toast" aria-live="polite"><b id="toast-delta"></b><span id="toast-text"></span></div>
+        </div>
+
+        <!-- résultat -->
+        <div class="gm-screen gm-result" id="g-result" hidden>
+          <div class="gm-burst" id="confetti" aria-hidden="true"></div>
+          <div class="gm-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="r-bg"/><circle cx="60" cy="60" r="52" class="r-fg" id="r-ring"/></svg>
+            <div><b id="r-score">0</b><small>% d’énergie</small></div>
+          </div>
+          <span class="gm-badge" id="r-label"></span>
+          <h3 id="r-title"></h3>
+          <p id="r-text"></p>
+          <div class="gm-stats" id="r-stats"></div>
+          <div class="gm-leaks" id="r-leaks" hidden>
+            <h4>Tes fuites d’énergie</h4>
+            <ul id="r-leaks-list"></ul>
+          </div>
+          <a href="#inscription" class="btn btn-accent btn-lg gm-cta" id="r-cta">Recharger avec le guide</a>
+          <div class="gm-actions">
+            <button type="button" class="gm-ghost" id="g-replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Rejouer</button>
+            <button type="button" class="gm-ghost" id="g-share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Défier un ami</button>
+          </div>
+          <p class="gm-share-msg" id="r-share-msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSITION -->
+  <section class="statement" id="histoire">
+    <div class="wrap narrow reveal">
+      <p class="big-line">On t’a appris à construire des projets.</p>
+      <p class="big-line muted-line">Personne ne t’a appris à te construire, toi.</p>
+    </div>
+  </section>
+
+  <!-- LE CYCLE -->
+  <section class="story">
+    <div class="wrap narrow">
+      <div class="story-block reveal">
+        <span class="kicker">Le cycle que tu connais peut‑être</span>
+        <h2>L’oubli de soi, en 5 étapes.</h2>
+        <ol class="cycle">
+          <li><b>1</b><span>Tu donnes toute ton énergie aux autres.</span></li>
+          <li><b>2</b><span>Ils s’habituent. Tes efforts deviennent un dû.</span></li>
+          <li><b>3</b><span>La reconnaissance espérée n’arrive pas.</span></li>
+          <li><b>4</b><span>Tu deviens aigri, épuisé, irritable.</span></li>
+          <li class="last"><b>5</b><span>Les projets construits avec eux s’effondrent.</span></li>
+        </ol>
+        <p class="after">Le problème n’a jamais été ta générosité. C’est l’ordre dans lequel tu la donnes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COÛT DE L’INACTION vs GAIN -->
+  <section class="stakes">
+    <div class="wrap">
+      <div class="stakes-head reveal">
+        <span class="kicker">Ce qui se joue</span>
+        <h2>Rester comme ça a un prix.</h2>
+      </div>
+      <div class="stakes-grid">
+        <div class="stake lose reveal">
+          <h3>Si rien ne change</h3>
+          <ul>
+            <li>Encore une année de projets lancés puis abandonnés.</li>
+            <li>Toujours la même fatigue, les mêmes oui regrettés.</li>
+            <li>Des gens qui comptent sur toi… et toi sur personne.</li>
+          </ul>
+        </div>
+        <div class="stake win reveal">
+          <h3>Quand le porteur est solide</h3>
+          <ul>
+            <li>Tu sais où ton énergie fuit, et tu la récupères.</li>
+            <li>Tu poses des limites sans culpabiliser.</li>
+            <li>Tes projets tiennent, parce que toi, tu tiens.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="center reveal"><a href="#inscription" class="btn btn-accent">Je choisis de changer, envoie‑moi le guide</a></div>
+    </div>
+  </section>
+
+  <!-- ZONES -->
+  <section class="zones">
+    <div class="wrap">
+      <div class="zones-head reveal">
+        <span class="kicker kicker-light">Le principe du guide</span>
+        <h2>Tout commence au centre.</h2>
+        <p>Ta vie fonctionne en trois cercles. La plupart des gens remplissent ceux de l’extérieur et laissent le centre vide. Résultat : tout le reste tremble.</p>
+      </div>
+      <div class="zones-grid">
+        <div class="rings reveal" aria-hidden="true">
+          <div class="ring r3"><span>Les autres</span></div>
+          <div class="ring r2"><span>Ta vie</span></div>
+          <div class="ring r1"><span>Toi</span></div>
+        </div>
+        <div class="zone-cards">
+          <article class="zone-card reveal"><span class="tag">Zone 1</span><h3>Toi · les fondations</h3><p>Ta santé, ton énergie, ta paix intérieure, tes rituels. Personne ne peut la remplir à ta place.</p></article>
+          <article class="zone-card reveal"><span class="tag t2">Zone 2</span><h3>Ta vie · la construction</h3><p>Tes projets, tes activités, tes besoins. Elle repose entièrement sur la zone 1.</p></article>
+          <article class="zone-card reveal"><span class="tag t3">Zone 3</span><h3>Les autres · le rayonnement</h3><p>Ton entourage, tes clients, ton impact. Tu ne peux donner que ce que tu as déjà en toi.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENU DU GUIDE -->
+  <section class="inside">
+    <div class="wrap inside-grid">
+      <div class="reveal">
+        <span class="kicker">Ce que tu reçois</span>
+        <h2>Tout le guide, page par page.</h2>
+        <p class="lead">Court, direct, à remplir au stylo. Pas de théorie en l’air : des prises de conscience et des exercices.</p>
+        <ol class="toc-list">
+          <li><b>01</b><span><strong>La règle d’or</strong> : pourquoi le porteur passe avant le projet.</span></li>
+          <li><b>02</b><span><strong>Les 3 zones</strong> pour voir en 2 minutes où ton énergie fuit.</span></li>
+          <li><b>03</b><span><strong>Le piège de l’oubli de soi</strong> : égoïsme positif ≠ égocentrisme.</span></li>
+          <li><b>04</b><span><strong>Tes limites invisibles</strong> : blessures et schémas hérités.</span></li>
+          <li><b>05</b><span><strong>Ton profil</strong> : visionnaire ou exécutant ?</span></li>
+          <li><b>06</b><span><strong>Ton environnement</strong> : ce qui te nourrit, ce qui te vide.</span></li>
+          <li><b>07</b><span><strong>3 exercices</strong> : rituels, planning, « ma situation est‑elle tenable ? ».</span></li>
+          <li><b>08</b><span><strong>12 principes</strong> à garder sous la main.</span></li>
+        </ol>
+        <a href="#inscription" class="btn btn-accent">Je le veux maintenant</a>
+      </div>
+      <div class="reveal inside-visual">
+        <div class="spread">
+          <img src="/assets/guide-inside.jpg" alt="Page intérieure du guide : la règle d’or" width="560" height="792" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTORITÉ : qui parle -->
+  <section class="about">
+    <div class="wrap about-grid">
+      <figure class="about-photo reveal">
+        <img src="/assets/dany-teaching.jpg" alt="Dany explique au tableau devant une personne" width="720" height="900" loading="lazy">
+      </figure>
+      <div class="reveal">
+        <span class="kicker">Qui t’écrit</span>
+        <h2>Moi, c’est Dany.</h2>
+        <p>J’ai enchaîné les jobs étudiants et l’usine. J’étais celui qui disait oui à tout le monde, sauf à lui‑même. Un jour, <strong>j’ai décidé de changer</strong>. Aujourd’hui, je suis business analyst.</p>
+        <p>Et j’ai fait de Laviedhom ma mission de vie : aider les ambitieux trop gentils à <strong>penser à eux en premier</strong>, pour reconstruire le porteur avant de construire le projet. Parce que je sais ce que ça coûte de toujours passer après les autres.</p>
+        <ul class="about-gains">
+          <li>Des outils que j’ai testés sur moi, pas de théorie.</li>
+          <li>Des exercices courts, à faire dès ce soir.</li>
+          <li>Un cadre clair pour te choisir sans culpabiliser.</li>
+        </ul>
+        <blockquote>« Accomplis‑toi d’abord. Le reste se construira sur ce que tu es devenu. »</blockquote>
+        <a href="#inscription" class="btn">Lire mon guide gratuitement</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- POUR QUI -->
+  <section class="forwho">
+    <div class="wrap">
+      <div class="forwho-grid">
+        <div class="fw yes reveal">
+          <h3>C’est pour toi si…</h3>
+          <ul>
+            <li>Tu as des projets plein la tête mais tu n’arrives pas à tenir sur la durée.</li>
+            <li>Tu donnes beaucoup aux autres et tu te sens souvent vidé.</li>
+            <li>Tu sens que tu vaux plus que ta situation actuelle.</li>
+          </ul>
+        </div>
+        <div class="fw no reveal">
+          <h3>Ce n’est pas pour toi si…</h3>
+          <ul>
+            <li>Tu cherches une formule magique sans rien changer.</li>
+            <li>Tu veux des citations motivantes à liker puis oublier.</li>
+            <li>Tu n’es pas prêt à être honnête avec toi‑même.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULAIRE -->
+  <section class="signup" id="inscription">
+    <div class="wrap">
+      <div class="signup-card reveal">
+        <div class="signup-side">
+          <div class="book book-sm" aria-hidden="true">
+            <div class="book-pages"><img src="/assets/guide-inside.jpg" alt="" width="560" height="792" loading="lazy"></div>
+            <div class="book-cover"><img src="/assets/guide-cover.jpg" alt="" width="560" height="792" loading="lazy"></div>
+          </div>
+          <ul class="mini-checks">
+            <li>11 pages, lecture en 20 min</li>
+            <li>3 exercices à remplir</li>
+            <li>12 principes à garder</li>
+          </ul>
+        </div>
+        <div class="signup-main">
+          <span class="pill pill-light">Dernière étape</span>
+          <h2>Où est‑ce que je t’envoie le guide ?</h2>
+          <p>Il arrive dans ta boîte mail en moins d’une minute. Aucun paiement, aucune carte.</p>
+
+          <form id="lead-form" class="lead-form" novalidate>
+            <div class="field">
+              <label for="email">Ton email</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="toi@exemple.com" required maxlength="160" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+            </div>
+            <div class="field field-opt">
+              <label for="firstName">Ton prénom</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Ton prénom" maxlength="60">
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Ne pas remplir</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="consent" name="consent" required>
+              <span>J’accepte de recevoir le guide et les emails de Laviedhom. Désinscription en un clic, à tout moment.</span>
+            </label>
+            <button type="submit" class="btn btn-accent btn-full btn-lg" id="submit-btn">Envoie‑moi le guide</button>
+            <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+            <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Ton email reste privé. Jamais revendu.</p>
+          </form>
+
+          <div class="success" id="success" hidden>
+            <div class="mail-anim" aria-hidden="true">
+              <svg class="ic-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="trail"></span><svg class="ic-box" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>
+            </div>
+            <h3 class="sent-title">C’est envoyé<span id="success-name"></span> !</h3>
+            <p class="sent-to">Ton guide part vers <strong id="success-email"></strong>
+              <button type="button" class="chip-btn" id="retry-btn">Modifier</button></p>
+
+            <a class="btn btn-accent btn-full btn-lg open-mail" id="open-mail" href="#" target="_blank" rel="noopener" hidden>
+              <span id="open-mail-label">Ouvrir ma boîte mail</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+
+            <div class="eta" id="eta">
+              <div class="eta-bar"><span id="eta-fill"></span></div>
+              <p id="eta-text" aria-live="polite">Livraison en cours… <b id="eta-sec">60</b> s</p>
+            </div>
+
+            <div class="spam-card">
+              <strong class="spam-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Pas dans ta boîte de réception ?</strong>
+              <p>C’est souvent le premier email qui se cache. Regarde ici :</p>
+              <div class="mail-tabs" aria-hidden="true">
+                <span>Principale</span><span class="hit">Promotions</span><span class="hit">Spam</span>
+              </div>
+              <ol class="spam-steps">
+                <li><b>1</b><span>Cherche <strong>« Ton guide »</strong>, envoyé par <strong>Dany · Laviedhom</strong>.</span></li>
+                <li><b>2</b><span>Ouvre‑le, puis touche <strong>« Signaler comme non‑spam »</strong> ou déplace‑le dans <strong>Principale</strong>.</span></li>
+                <li><b>3</b><span>C’est tout : les prochains emails arriveront au bon endroit.</span></li>
+              </ol>
+            </div>
+
+            <div class="resend" id="resend" hidden>
+              <p>Toujours rien après avoir vérifié tes spams ?</p>
+              <button type="button" class="btn btn-full" id="resend-btn">Renvoyer le guide</button>
+              <p class="resend-msg" id="resend-msg" aria-live="polite"></p>
+            </div>
+            <div class="upsell">
+              <img src="/assets/ebook-trop-gentil-cover.jpg" alt="" width="360" height="509">
+              <div>
+                <strong>Et après ? « Trop gentil », l’ebook.</strong>
+                <p>13 chapitres pour dire non sans te perdre. Rejoins la liste d’attente en un clic : tu seras prévenu en premier.</p>
+                <button type="button" class="btn btn-sm" id="upsell-btn">Oui, ajoute‑moi à la liste</button>
+                <p class="upsell-msg" id="upsell-msg" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="micro">Suis la suite chaque jour : <a href="https://www.instagram.com/dany_laviedhom/" target="_blank" rel="noopener">@dany_laviedhom</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPTE À REBOURS EBOOK -->
+  <section class="launch" id="ebook">
+    <div class="wrap">
+      <div class="launch-card reveal">
+        <div class="launch-visual">
+          <div class="book book-sm" aria-hidden="true">
+            <div class="book-pages"><img src="/assets/ebook-trop-gentil-inside.jpg" alt="" width="360" height="509" loading="lazy"></div>
+            <div class="book-cover"><img src="/assets/ebook-trop-gentil-cover.jpg" alt="" width="360" height="509" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="launch-main">
+          <span class="pill pill-light"><i class="live-dot" aria-hidden="true"></i>Bientôt · l’ebook</span>
+          <h2>« Trop gentil » arrive.</h2>
+          <p>13 chapitres pour dire non sans te perdre et te choisir sans culpabilité. <strong>Les inscrits le reçoivent avant tout le monde.</strong></p>
+          <div class="countdown" data-countdown aria-live="off">
+            <div><b data-cd="d">00</b><span>jours</span></div>
+            <div><b data-cd="h">00</b><span>heures</span></div>
+            <div><b data-cd="m">00</b><span>min</span></div>
+            <div><b data-cd="s">00</b><span>sec</span></div>
+          </div>
+          <p class="cd-done" data-countdown-done hidden>La sortie est imminente : inscris‑toi pour le recevoir en premier.</p>
+          <form class="launch-form" id="launch-form" novalidate>
+            <label class="sr" for="launch-email">Ton email</label>
+            <div class="launch-row">
+              <input id="launch-email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com" maxlength="160" required>
+              <button type="submit" class="btn btn-accent" id="launch-btn">Je le veux en premier</button>
+            </div>
+            <div class="hp" aria-hidden="true"><input id="launch-website" type="text" tabindex="-1" autocomplete="off"></div>
+            <label class="consent consent-sm"><input type="checkbox" id="launch-consent" required><span>J’accepte de recevoir les emails de Laviedhom. Désinscription en un clic.</span></label>
+            <p class="form-msg" id="launch-msg" role="status" aria-live="polite"></p>
+          </form>
+          <div id="launch-ok" hidden><p class="launch-ok">C’est noté : tu es sur la liste. Rendez‑vous le 1er décembre.</p><p class="wait-hint">Un email de confirmation arrive. Pas reçu d’ici quelques minutes ? Regarde dans Spam ou Promotions et marque‑le « non spam ».</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ : lever les objections -->
+  <section class="faq">
+    <div class="wrap narrow">
+      <span class="kicker reveal">Tes questions</span>
+      <h2 class="reveal">Réponses rapides.</h2>
+      <details class="reveal"><summary>C’est vraiment gratuit ?</summary><p>Oui. Aucun paiement, aucune carte bancaire. Juste ton email.</p></details>
+      <details class="reveal"><summary>Combien de temps pour le lire ?</summary><p>Environ 20 minutes. Compte un peu plus si tu fais les exercices sérieusement, et c’est tout l’intérêt.</p></details>
+      <details class="reveal"><summary>Qu’est‑ce que tu vas faire de mon email ?</summary><p>T’envoyer le guide et, de temps en temps, du contenu Laviedhom. Jamais de revente. Tu te désinscris quand tu veux.</p></details>
+      <details class="reveal"><summary>Ça remplace un accompagnement ?</summary><p>Non. C’est une ressource de développement personnel. Si tu traverses une période difficile, fais‑toi aider par un professionnel.</p></details>
+    </div>
+  </section>
+
+  <!-- DERNIER APPEL -->
+  <section class="final">
+    <div class="wrap narrow reveal">
+      <p class="big-line light">Dans un an, tu seras content d’avoir commencé aujourd’hui.</p>
+      <p class="big-line light dim">20 minutes. Un stylo. Le reste suivra.</p>
+      <a href="#inscription" class="btn btn-light btn-lg">Je commence maintenant</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <img src="/assets/logo-laviedhom-blanc.png" alt="Laviedhom" width="72" height="72">
+    <div class="signature">
+      <span class="sig-name">Dany Laviedhom</span>
+      <span class="sig-sub">Aider les ambitieux trop gentils à penser à eux en premier.</span>
+    </div>
+    <nav class="socials" aria-label="Réseaux">
+      <a href="https://www.instagram.com/dany_laviedhom/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@dany_laviedhom" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@laviedhom" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+  <p class="copy">© <span id="year">2026</span> Laviedhom · Tous droits réservés</p>
+</footer>
+
+<!-- CTA collant mobile : compact, centré, animé -->
+<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+  <a href="#inscription" class="sticky-btn" tabindex="-1">
+    <span class="sb-badge">Gratuit</span>
+    <span>Recevoir le guide</span>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</div>
+
+<script src="/emailcheck.js" defer></script>
+<script src="/countdown.js" defer></script>
+<script src="/game.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
